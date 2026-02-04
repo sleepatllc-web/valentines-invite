@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Sushi Invite for Sydney</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    flex-direction: column;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1617196034880-2b6b11f3a3f7?auto=format&fit=crop&w=1470&q=80') no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+    position: relative;
+    touch-action: none;
+  }
+
+  h1 {
+    color: #ff3366;
+    text-shadow: 2px 2px 8px #fff;
+    max-width: 600px;
+    margin-bottom: 40px;
+    font-size: 24px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    margin: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: all 0.1s ease;
+  }
+
+  /* Pulsing Yes button */
+  #yes {
+    background: linear-gradient(45deg, #ff6699, #ff3366);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,50,100,0.6);
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255,50,100,0.6); }
+    50% { transform: scale(1.1); box-shadow: 0 10px 25px rgba(255,50,100,0.8); }
+    100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255,50,100,0.6); }
+  }
+
+  #no {
+    background-color: #ccc;
+    color: black;
+    position: absolute;
+  }
+
+  /* Floating hearts animation */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff3366;
+    animation: float 5s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Sydney, will you go on a sushi date with me this Valentine’s Day? 🍣❤️</h1>
+<button id="yes">Yes 💖</button>
+<button id="no">No 😢</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+// Super playful No button behavior
+function moveNoButton(x, y) {
+    const rect = noBtn.getBoundingClientRect();
+    const dx = x - (rect.left + rect.width/2);
+    const dy = y - (rect.top + rect.height/2);
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    if(distance < 200) {
+        // The closer you get, the bigger the jump
+        const intensity = Math.max(100, 250 - distance);
+        const offsetX = (Math.random() - 0.5) * intensity * 2;
+        const offsetY = (Math.random() - 0.5) * intensity * 2;
+
+        let newLeft = rect.left + offsetX;
+        let newTop = rect.top + offsetY;
+
+        // Keep inside viewport
+        newLeft = Math.max(0, Math.min(window.innerWidth - rect.width, newLeft));
+        newTop = Math.max(0, Math.min(window.innerHeight - rect.height, newTop));
+
+        noBtn.style.left = newLeft + "px";
+        noBtn.style.top = newTop + "px";
+
+        // Zig-zag effect
+        if(Math.random() > 0.5) noBtn.style.transform = `rotate(${(Math.random()-0.5)*60}deg)`;
+    }
+}
+
+// Detect mouse and touch
+document.addEventListener("mousemove", (e) => moveNoButton(e.clientX, e.clientY));
+document.addEventListener("touchmove", (e) => {
+    if(e.touches.length > 0) moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
+});
+
+// Yes button click
+yesBtn.addEventListener("click", () => {
+    alert("Yay! I can't wait for our sushi date 😍🍣");
+});
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '❤️🍣';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 500);
+
+</script>
+</body>
+</html>
